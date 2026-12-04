@@ -1,0 +1,1282 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JAZZY — Реставрация одежды и химчистка</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #101c3b;
+  --navy-light: #192b50;
+  --green: #103d32;
+  --green-light: #1d654d;
+  --pink: #ff75b5;
+  --gold: #f6cf75;
+  --cream: #fff8ed;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background: var(--navy);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+section {
+  padding: 90px 0;
+  position: relative;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(27px, 4vw, 39px);
+  margin-bottom: 15px;
+  color: var(--cream);
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #c5d2ce;
+  margin: 0 auto 45px;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.accent {
+  color: var(--pink);
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(12, 25, 48, .94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.navbar {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Pacifico', cursive;
+  color: var(--pink);
+  font-size: 34px;
+  text-shadow: 0 0 18px rgba(255,117,181,.35);
+}
+
+.nav-links {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 12px;
+  font-weight: 600;
+  color: #f5f0e8;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--pink);
+}
+
+.menu-btn {
+  display: none;
+  background: var(--green);
+  color: white;
+  border: 1px solid rgba(255,255,255,.2);
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(255,117,181,.17), transparent 30%),
+    radial-gradient(circle at 15% 80%, rgba(39,153,105,.25), transparent 35%),
+    linear-gradient(130deg, #101c3b, #103d32);
+  overflow: hidden;
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(2px);
+}
+
+.hero::before {
+  width: 300px;
+  height: 300px;
+  background: rgba(255,117,181,.08);
+  right: -100px;
+  top: 60px;
+}
+
+.hero::after {
+  width: 240px;
+  height: 240px;
+  background: rgba(246,207,117,.08);
+  left: -100px;
+  bottom: 20px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  padding: 80px 0;
+}
+
+.eyebrow {
+  display: inline-block;
+  border: 1px solid rgba(246,207,117,.5);
+  color: var(--gold);
+  padding: 10px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(37px, 6vw, 65px);
+  line-height: 1.13;
+  margin-bottom: 22px;
+}
+
+.hero h1 span {
+  color: var(--pink);
+}
+
+.hero p {
+  max-width: 570px;
+  color: #d5dfdb;
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--pink), #ff9b9b);
+  color: #24152a;
+  box-shadow: 0 8px 25px rgba(255,117,181,.2);
+}
+
+.btn-secondary {
+  border: 1px solid rgba(255,255,255,.45);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,.2);
+}
+
+/* ABOUT */
+
+.about {
+  background: var(--navy-light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-photo {
+  min-height: 370px;
+  border-radius: 25px;
+  background:
+    linear-gradient(0deg, rgba(16,28,59,.15), rgba(16,28,59,.05)),
+    url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85') center/cover;
+  box-shadow: 15px 15px 0 rgba(255,117,181,.15);
+  transition: .5s;
+}
+
+.about-photo:hover {
+  transform: scale(1.02);
+}
+
+.about-text h3 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.about-text p {
+  color: #cbd7d3;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.about-points {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.point {
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 13px;
+  padding: 15px;
+  font-size: 12px;
+}
+
+/* SERVICES */
+
+.services {
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255,117,181,.09), transparent 30%),
+    var(--green);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  max-width: 800px;
+  margin: auto;
+}
+
+.service-card {
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 23px;
+  padding: 35px 25px;
+  text-align: center;
+  transition: .4s;
+}
+
+.service-card:hover {
+  transform: translateY(-9px);
+  background: rgba(255,255,255,.15);
+  border-color: var(--pink);
+}
+
+.service-icon {
+  font-size: 43px;
+  margin-bottom: 20px;
+}
+
+.service-card h3 {
+  font-size: 19px;
+  margin-bottom: 15px;
+}
+
+.price {
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+/* ADVANTAGES */
+
+.advantages {
+  background: var(--navy);
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.advantage {
+  background: var(--navy-light);
+  padding: 28px 22px;
+  border-radius: 18px;
+  border-bottom: 3px solid var(--green-light);
+  transition: .3s;
+}
+
+.advantage:hover {
+  transform: translateY(-7px);
+  border-bottom-color: var(--pink);
+}
+
+.advantage-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.advantage h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.advantage p {
+  color: #bdcbc6;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* HOW */
+
+.how {
+  background: var(--green);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.step {
+  text-align: center;
+  padding: 28px 20px;
+  background: rgba(255,255,255,.07);
+  border-radius: 20px;
+}
+
+.step-number {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--pink);
+  color: #24152a;
+  font-weight: 800;
+}
+
+.step h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.step p {
+  font-size: 12px;
+  color: #d0ddd7;
+  line-height: 1.7;
+}
+
+/* GALLERY */
+
+.gallery {
+  background: var(--navy-light);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.gallery-item {
+  height: 270px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #243b50;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .6s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+/* ORDER */
+
+.order {
+  background:
+    radial-gradient(circle at 10% 80%, rgba(255,117,181,.12), transparent 30%),
+    var(--green);
+}
+
+.order-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.order-box h2 {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.order-box > p {
+  text-align: center;
+  color: #d1ded7;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.order-form {
+  display: grid;
+  gap: 15px;
+}
+
+.order-form input,
+.order-form select,
+.order-form textarea {
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.15);
+  background: rgba(10,30,39,.65);
+  color: white;
+  font-family: inherit;
+  outline: none;
+}
+
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus {
+  border-color: var(--pink);
+}
+
+.order-form select option {
+  color: #111;
+}
+
+.order-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* ADDRESSES */
+
+.addresses {
+  background: var(--navy);
+}
+
+.address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 23px;
+}
+
+.address-card {
+  background: linear-gradient(145deg, #192b50, #103d32);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  padding: 30px;
+  transition: .35s;
+}
+
+.address-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--pink);
+}
+
+.address-icon {
+  font-size: 35px;
+  margin-bottom: 17px;
+}
+
+.address-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.address-card p {
+  color: #d1ddd7;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+
+.map-link {
+  display: inline-block;
+  padding: 12px 19px;
+  border-radius: 25px;
+  background: var(--pink);
+  color: #28182a;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.map-link:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* CONTACTS */
+
+.contacts {
+  background: var(--navy-light);
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.contact-card {
+  text-align: center;
+  padding: 25px 15px;
+  border-radius: 17px;
+  background: rgba(255,255,255,.06);
+  transition: .3s;
+}
+
+.contact-card:hover {
+  background: rgba(255,117,181,.12);
+  transform: translateY(-5px);
+}
+
+.contact-card .icon {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.contact-card h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.contact-card p {
+  color: #d0dad5;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+  background: #091329;
+  padding: 35px 0;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Pacifico', cursive;
+  color: var(--pink);
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+footer p {
+  color: #aebbb6;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* CHRISTMAS DECOR */
+
+.garland {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  display: flex;
+  gap: 23px;
+  opacity: .95;
+}
+
+.garland.top {
+  top: 0;
+  left: 0;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.garland.side {
+  top: 150px;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.garland.left {
+  left: 9px;
+}
+
+.garland.right {
+  right: 9px;
+}
+
+.bulb {
+  width: 9px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+  animation: glow 1.5s infinite alternate;
+}
+
+.bulb:nth-child(3n) {
+  background: var(--pink);
+  box-shadow: 0 0 13px var(--pink);
+  animation-delay: .4s;
+}
+
+.bulb:nth-child(2n) {
+  background: #70e6a3;
+  box-shadow: 0 0 13px #70e6a3;
+  animation-delay: .8s;
+}
+
+@keyframes glow {
+  from { opacity: .45; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: white;
+  z-index: 999;
+  pointer-events: none;
+  animation: snow-fall linear forwards;
+  text-shadow: 0 0 8px white;
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: .1;
+  }
+}
+
+/* TREE BUTTON */
+
+.tree-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1001;
+  border: 1px solid rgba(255,255,255,.2);
+  background: #164c39;
+  width: 57px;
+  height: 57px;
+  border-radius: 50%;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 5px 22px rgba(0,0,0,.3);
+  transition: .3s;
+}
+
+.tree-button:hover {
+  transform: scale(1.13);
+  background: #236c4d;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 85px;
+    right: 5%;
+    width: 230px;
+    padding: 22px;
+    background: #122447;
+    border: 1px solid rgba(255,117,181,.45);
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+  }
+
+  .nav-links.active {
+    display: flex;
+    animation: menu-in .25s ease;
+  }
+
+  .nav-links a {
+    padding: 7px;
+    font-size: 13px;
+  }
+
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-photo {
+    min-height: 280px;
+  }
+
+  .advantages-grid,
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-item {
+    height: 220px;
+  }
+
+  .contacts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 570px;
+  }
+
+  .garland.side {
+    opacity: .45;
+  }
+}
+
+@media(max-width: 520px) {
+  section {
+    padding: 70px 0;
+  }
+
+  .services-grid,
+  .address-grid,
+  .advantages-grid,
+  .steps,
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .order-box {
+    padding: 25px 17px;
+  }
+
+  .about-points {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .gallery-item {
+    height: 260px;
+  }
+
+  .garland.side {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#home" class="logo">JAZZY</a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Главная</a>
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#gallery">Наши работы</a>
+      <a href="#addresses">Адреса</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<div class="garland top" id="topGarland"></div>
+<div class="garland side left" id="leftGarland"></div>
+<div class="garland side right" id="rightGarland"></div>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content reveal">
+      <div class="eyebrow">✨ ЗАБОТА О ВАШЕЙ ОДЕЖДЕ</div>
+
+      <h1>
+        Возвращаем вещам<br>
+        <span>красоту и жизнь</span>
+      </h1>
+
+      <p>
+        Профессиональная реставрация одежды и химчистка.
+        Бережно заботимся о ваших любимых вещах,
+        чтобы они снова выглядели безупречно.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-primary">Наши услуги</a>
+        <a href="#order" class="btn btn-secondary">Оформить заказ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="container about-grid">
+    <div class="about-photo reveal"></div>
+
+    <div class="about-text reveal">
+      <h3>Немного о <span class="accent">JAZZY</span></h3>
+
+      <p>
+        JAZZY — место, где вашей одежде дарят новую жизнь.
+        Мы внимательно относимся к каждой детали и
+        стараемся сохранить красоту и качество ваших вещей.
+      </p>
+
+      <p>
+        Наша цель — сделать уход за одеждой простым,
+        качественным и комфортным для каждого клиента.
+      </p>
+
+      <div class="about-points">
+        <div class="point">✨ Бережный уход</div>
+        <div class="point">🧵 Внимание к деталям</div>
+        <div class="point">💚 Качество работы</div>
+        <div class="point">💕 Забота о клиентах</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="section-title reveal">Наши <span class="accent">услуги</span></h2>
+    <p class="section-subtitle reveal">
+      Профессиональный уход за вашей любимой одеждой
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🧵</div>
+        <h3>Реставрация одежды</h3>
+        <div class="price">от 400 сом</div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">🫧</div>
+        <h3>Химчистка одежды</h3>
+        <div class="price">от 1200 сом</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+
+<section class="advantages">
+  <div class="container">
+    <h2 class="section-title reveal">Почему выбирают <span class="accent">нас?</span></h2>
+    <p class="section-subtitle reveal">
+      Мы заботимся не только об одежде, но и о вашем комфорте
+    </p>
+
+    <div class="advantages-grid">
+      <div class="advantage reveal">
+        <div class="advantage-icon">💎</div>
+        <h3>Качество</h3>
+        <p>Внимательно выполняем каждую работу и следим за результатом.</p>
+      </div>
+
+      <div class="advantage reveal">
+        <div class="advantage-icon">🌿</div>
+        <h3>Бережный подход</h3>
+        <p>Учитываем особенности ткани и состояние каждой вещи.</p>
+      </div>
+
+      <div class="advantage reveal">
+        <div class="advantage-icon">💗</div>
+        <h3>Забота</h3>
+        <p>С любовью относимся к вещам и каждому клиенту.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+
+<section class="how">
+  <div class="container">
+    <h2 class="section-title reveal">Как мы <span class="accent">работаем</span></h2>
+    <p class="section-subtitle reveal">
+      Всё просто — от заявки до готовой вещи
+    </p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">01</div>
+        <h3>Оставьте заявку</h3>
+        <p>Свяжитесь с нами и расскажите, какая услуга вам нужна.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">02</div>
+        <h3>Принесите вещь</h3>
+        <p>Мы осмотрим одежду и согласуем детали работы.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">03</div>
+        <h3>Получите результат</h3>
+        <p>Ваша вещь снова готова радовать вас своим видом.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <h2 class="section-title reveal">Наши <span class="accent">работы</span></h2>
+    <p class="section-subtitle reveal">
+      Примеры ухода за одеждой и восстановления любимых вещей
+    </p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Одежда">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=85" alt="Мода">
+      </div>
+
+      <div class="gallery-item reveal">
+        <img src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=700&q=85" alt="Одежда в магазине">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+
+<section class="order" id="order">
+  <div class="container">
+    <div class="order-box reveal">
+      <h2>Оформить <span class="accent">заказ</span></h2>
+      <p>Заполните форму, и мы свяжемся с вами</p>
+
+      <form class="order-form" id="orderForm">
+        <input type="text" id="clientName" placeholder="Ваше имя" required>
+        <input type="tel" id="clientPhone" placeholder="Ваш номер телефона" required>
+
+        <select id="serviceType" required>
+          <option value="">Выберите услугу</option>
+          <option value="Реставрация одежды">Реставрация одежды</option>
+          <option value="Химчистка одежды">Химчистка одежды</option>
+        </select>
+
+        <textarea id="clientMessage" placeholder="Дополнительная информация"></textarea>
+
+        <button type="submit" class="btn btn-primary">
+          Отправить заявку
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ADDRESSES -->
+
+<section class="addresses" id="addresses">
+  <div class="container">
+    <h2 class="section-title reveal">Наши <span class="accent">адреса</span></h2>
+    <p class="section-subtitle reveal">
+      Выберите удобное для вас место
+    </p>
+
+    <div class="address-grid">
+
+      <!-- АДРЕС №1 -->
+
+      <div class="address-card reveal">
+        <div class="address-icon">📍</div>
+        <h3>Наш адрес №1</h3>
+        <p>ТЦ Vesna, 3 этаж</p>
+        <a
+          href="https://2gis.kg/bishkek/geo/70000001067248668"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-link">
+          Открыть на карте ↗
+        </a>
+      </div>
+
+      <!-- АДРЕС №2 -->
+
+      <div class="address-card reveal">
+        <div class="address-icon">📍</div>
+        <h3>Наш адрес №2</h3>
+        <p>Тыналиева 132, Верхний Джал</p>
+        <a
+          href="https://2gis.kg/bishkek/geo/15763234394515276/74.567855,42.835845"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-link">
+          Открыть на карте ↗
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+
+<section class="contacts" id="contacts">
+  <div class="container">
+    <h2 class="section-title reveal">Связаться с <span class="accent">нами</span></h2>
+    <p class="section-subtitle reveal">
+      Будем рады ответить на ваши вопросы
+    </p>
+
+    <div class="contacts-grid">
+      <a href="https://wa.me/996556065965" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+        <div class="icon">💬</div>
+        <h3>WhatsApp</h3>
+        <p>Написать нам</p>
+      </a>
+
+      <a href="https://instagram.com/jazi_studioo" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+        <div class="icon">📸</div>
+        <h3>Instagram</h3>
+        <p>Следите за нами</p>
+      </a>
+
+      <a href="https://t.me/YOUR_TELEGRAM" target="_blank" rel="noopener noreferrer" class="contact-card reveal">
+        <div class="icon">✈️</div>
+        <h3>Telegram</h3>
+        <p>Наш Telegram</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">JAZZY</div>
+    <p>Забота о вашей одежде с любовью 💗</p>
+    <p>© 2026 JAZZY. Все права защищены.</p>
+  </div>
+</footer>
+
+<!-- КНОПКА ЁЛОЧКА -->
+
+<button class="tree-button" id="treeButton" title="Наверх">🎄</button>
+
+<script>
+
+/* BURGER MENU */
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+  navLinks.classList.toggle('active');
+  menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('active');
+    menuBtn.textContent = '☰';
+  });
+});
+
+/* SCROLL TO TOP */
+
+document.getElementById('treeButton').addEventListener('click', () => {
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+});
+
+/* REVEAL ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+/* CHRISTMAS LIGHTS */
+
+function createGarland(id, count) {
+  const container = document.getElementById(id);
+
+  for (let i = 0; i < count; i++) {
+    const bulb = document.createElement('span');
+    bulb.className = 'bulb';
+    container.appendChild(bulb);
+  }
+}
+
+createGarland('topGarland', 35);
+createGarland('leftGarland', 12);
+createGarland('rightGarland', 12);
+
+/* FALLING SNOW */
+
+const snowSymbols = ['❄', '❅', '✧', '❆'];
+
+function createSnowflake() {
+  const snow = document.createElement('div');
+
+  snow.className = 'snowflake';
+  snow.textContent = snowSymbols[
+    Math.floor(Math.random() * snowSymbols.length)
+  ];
+
+  snow.style.left = Math.random() * 100 + 'vw';
+  snow.style.fontSize = (10 + Math.random() * 16) + 'px';
+  snow.style.opacity = 0.3 + Math.random() * 0.7;
+  snow.style.animationDuration = (5 + Math.random() * 8) + 's';
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => {
+    snow.remove();
+  }, 14000);
+}
+
+setInterval(createSnowflake, 350);
+
+/* WHATSAPP ORDER FORM */
+
+document.getElementById('orderForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById('clientName').value.trim();
+  const phone = document.getElementById('clientPhone').value.trim();
+  const service = document.getElementById('serviceType').value;
+  const message = document.getElementById('clientMessage').value.trim();
+
+  // WhatsApp получателя: 0556 065 965
+  const whatsappNumber = '996556065965';
+
+  const text =
+    'Здравствуйте! Новая заявка с сайта JAZZY 💗\n\n' +
+    'Имя: ' + name + '\n' +
+    'Телефон клиента: ' + phone + '\n' +
+    'Услуга: ' + service + '\n' +
+    'Комментарий: ' + (message || 'Не указан');
+
+  const whatsappLink =
+    'https://wa.me/' + whatsappNumber + '?text=' +
+    encodeURIComponent(text);
+
+  window.open(whatsappLink, '_blank');
+});
+
+</script>
+
+</body>
+</html>
